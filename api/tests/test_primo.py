@@ -320,9 +320,6 @@ class TestCSL:
     def test_has_edition(self, csl_subject):
         assert csl_subject.edition == "1"
 
-    def test_has_genre(self, csl_subject):
-        assert csl_subject.genre == "book"
-
     def test_has_isbn(self, csl_subject):
         assert csl_subject.isbn == [
             "9781400840458",

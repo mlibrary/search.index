@@ -683,7 +683,7 @@ class CSL(BaseCSL):
 
     @property
     def issued(self):
-        date_str = self.doc.get_pnx_field_value(section="display", field="creationdate")
+        date_str = self.doc.get_pnx_field_value(section="search", field="creationdate")
         if date_str:
             return {"literal": date_str}
 
@@ -706,10 +706,6 @@ class CSL(BaseCSL):
     @property
     def issue(self):
         return self.doc.issue
-
-    @property
-    def genre(self):
-        return self.doc.genre
 
     @property
     def isbn(self):

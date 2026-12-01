@@ -314,20 +314,9 @@
   - MIU
 '990103594710106381':
 - collection_name: SciFinder
-  interface_name: University of Michigan Library
-  note: University of Michigan Library. Library research guide.
-  link: https://guides.lib.umich.edu/scifinder
-  status: Available
-  campuses:
-  - ann_arbor
-  - flint
-  institution_codes:
-  - MIU
-  - MIFLIC
-- collection_name: SciFinder
-  interface_name: Chemical Abstracts Service
-  note: Chemical Abstracts Service. Access requires personal registration. Authorized U-M users (+ guests in U-M Libraries)
-  link: https://scifinder-n.cas.org/
+  interface_name: CAS SciFinder
+  note: CAS SciFinder. Access requires personal registration with umich.edu email address. Authorized U-M users (no guest access)
+  link: https://sso.cas.org/sp/startSSO.ping?PartnerIdpId=http%253A%252F%252Fwww.okta.com%252Fexk277q3it3gicLLm1d8&TargetResource=https%253A%252F%252Fscifinder-n.cas.org%252F
   status: Available
   campuses:
   - ann_arbor
@@ -5681,18 +5670,6 @@
   institution_codes:
   - MIU
   - MIFLIC
-'99187252477506381':
-- collection_name: Studies On The Texts Of The Desert Of Judah Online
-  interface_name: Brillonline
-  note: Brillonline. Authorized U-M users (+ guests in U-M Libraries)
-  link: https://brill.com/view/serial/STDO
-  status: Available
-  campuses:
-  - ann_arbor
-  - flint
-  institution_codes:
-  - MIU
-  - MIFLIC
 '99187252477606381':
 - collection_name: Brillonline Ebooks Companions To Classical Studies Online Ii
   interface_name: Brillonline
@@ -5908,6 +5885,18 @@
   interface_name: University of Chicago Press
   note: University of Chicago Press.
   link: https://artfl-project.uchicago.edu/artfl-resources/artfl-reference-collection
+  status: Available
+  campuses:
+  - ann_arbor
+  - flint
+  institution_codes:
+  - MIU
+  - MIFLIC
+'99187252619706381':
+- collection_name: E&E News
+  interface_name: PoliticoPro
+  note: PoliticoPro. Authorized U-M users (+ guests in U-M Libraries)
+  link: https://subscriber.politicopro.com/eenews
   status: Available
   campuses:
   - ann_arbor
@@ -6514,7 +6503,7 @@
   - MIU
   - MIFLIC
 '99187252640906381':
-- collection_name: Digitalia eJournals
+- collection_name: Digitalia Hispanica eJournals
   interface_name: Digitalia
   note: Digitalia. Authorized U-M users (+ guests in U-M Libraries)
   link: https://www.digitaliapublishing.com
@@ -6576,18 +6565,6 @@
   interface_name: Bloomsbury Publishing Plc
   note: Bloomsbury Publishing Plc. Authorized U-M users (+ guests in U-M Libraries)
   link: https://www.bloomsburyfashioncentral.com/berg-fashion-library
-  status: Available
-  campuses:
-  - ann_arbor
-  - flint
-  institution_codes:
-  - MIU
-  - MIFLIC
-'990042655240106381':
-- collection_name: Oxford Reference Library
-  interface_name: Oxford Reference Online
-  note: Oxford Reference Online. Authorized U-M users (+ guests in U-M Libraries)
-  link: https://www.oxfordreference.com
   status: Available
   campuses:
   - ann_arbor
@@ -7572,8 +7549,8 @@
   - MIFLIC
 '99187252733206381':
 - collection_name: JapanKnowledge 現代用語の基礎知識(Encyclopedia of contemporary words)
-  interface_name: NetAdvance
-  note: NetAdvance.
+  interface_name: JapanKnowledge Inc.
+  note: JapanKnowledge Inc.
   link: http://japanknowledge.com/library/
   status: Available
   campuses:
@@ -8584,8 +8561,8 @@
   - MIFLIC
 '99187252745706381':
 - collection_name: JapanKnowledge日本人名大辞典(The Biographical Dictionary of Japan)
-  interface_name: NetAdvance
-  note: NetAdvance.
+  interface_name: JapanKnowledge Inc.
+  note: JapanKnowledge Inc.
   link: http://japanknowledge.com/library/
   status: Available
   campuses:
@@ -8596,8 +8573,8 @@
   - MIFLIC
 '99187252745806381':
 - collection_name: 'JapanKnowledge新版 歌舞伎事典(The Kabuki Dictionary: New Edition)'
-  interface_name: NetAdvance
-  note: NetAdvance.
+  interface_name: JapanKnowledge Inc.
+  note: JapanKnowledge Inc.
   link: http://japanknowledge.com/library/
   status: Available
   campuses:
@@ -8608,8 +8585,8 @@
   - MIFLIC
 '99187252745906381':
 - collection_name: JapanKnowledge新編 日本古典文学全集(The Complete Collection of Japanese Classical Literature, New Edition)
-  interface_name: NetAdvance
-  note: NetAdvance.
+  interface_name: JapanKnowledge Inc.
+  note: JapanKnowledge Inc.
   link: http://japanknowledge.com/library/
   status: Available
   campuses:
@@ -8620,8 +8597,8 @@
   - MIFLIC
 '99187252746006381':
 - collection_name: JapanKnowledge世界文学大事典(The Shueisha Dictionary of World Literature)
-  interface_name: NetAdvance
-  note: NetAdvance.
+  interface_name: JapanKnowledge Inc.
+  note: JapanKnowledge Inc.
   link: http://japanknowledge.com/library/
   status: Available
   campuses:
@@ -8632,8 +8609,8 @@
   - MIFLIC
 '99187252746106381':
 - collection_name: JapanKnowledge東洋文庫(Toyo Bunko (The Eastern Library))
-  interface_name: NetAdvance
-  note: NetAdvance.
+  interface_name: JapanKnowledge Inc.
+  note: JapanKnowledge Inc.
   link: http://japanknowledge.com/library/
   status: Available
   campuses:
@@ -8644,8 +8621,8 @@
   - MIFLIC
 '99187252746206381':
 - collection_name: JapanKnowledge日本国語大辞典(Shogakukan Unabridged Dictionary of the Japanese Language)
-  interface_name: NetAdvance
-  note: NetAdvance.
+  interface_name: JapanKnowledge Inc.
+  note: JapanKnowledge Inc.
   link: http://japanknowledge.com/library/
   status: Available
   campuses:
@@ -8656,8 +8633,8 @@
   - MIFLIC
 '99187252746406381':
 - collection_name: JapanKnowledge Encyclopedia of Japan
-  interface_name: NetAdvance
-  note: NetAdvance.
+  interface_name: JapanKnowledge Inc.
+  note: JapanKnowledge Inc.
   link: http://japanknowledge.com/library/
   status: Available
   campuses:
@@ -8668,8 +8645,8 @@
   - MIFLIC
 '99187252746506381':
 - collection_name: JapanKnowledgeニッポニカ・プラス(Nipponica Plus)
-  interface_name: NetAdvance
-  note: NetAdvance.
+  interface_name: JapanKnowledge Inc.
+  note: JapanKnowledge Inc.
   link: http://japanknowledge.com/library/
   status: Available
   campuses:
@@ -8680,8 +8657,8 @@
   - MIFLIC
 '99187252746606381':
 - collection_name: JapanKnowledge文庫クセジュ ベストセレクション(Collection ≪Que sais-je?≫ Best Selections)
-  interface_name: NetAdvance
-  note: NetAdvance.
+  interface_name: JapanKnowledge Inc.
+  note: JapanKnowledge Inc.
   link: http://japanknowledge.com/library/
   status: Available
   campuses:
@@ -8692,8 +8669,8 @@
   - MIFLIC
 '99187252746706381':
 - collection_name: JapanKnowledge日本歴史地名大系(Encyclopedia of Japanese Historical Place Names)
-  interface_name: NetAdvance
-  note: NetAdvance.
+  interface_name: JapanKnowledge Inc.
+  note: JapanKnowledge Inc.
   link: http://japanknowledge.com/library/
   status: Available
   campuses:
@@ -8704,8 +8681,8 @@
   - MIFLIC
 '99187252746806381':
 - collection_name: 'JapanKnowledge新版 能・狂言事典(The Noh and Kyogen Dictionary: New Edition)'
-  interface_name: NetAdvance
-  note: NetAdvance.
+  interface_name: JapanKnowledge Inc.
+  note: JapanKnowledge Inc.
   link: http://japanknowledge.com/library/
   status: Available
   campuses:
@@ -8716,8 +8693,8 @@
   - MIFLIC
 '99187252746906381':
 - collection_name: JapanKnowledge日本大百科全書(Complete Japanese Encyclopedia)
-  interface_name: NetAdvance
-  note: NetAdvance.
+  interface_name: JapanKnowledge Inc.
+  note: JapanKnowledge Inc.
   link: http://www.jkn21.com
   status: Available
   campuses:
@@ -9103,9 +9080,9 @@
   - MIU
   - MIFLIC
 '99187252551406381':
-- collection_name: Foundation Directory
-  interface_name: Foundation Center
-  note: Foundation Center. Authorized U-M users (+ guests in U-M Libraries)
+- collection_name: Candid.
+  interface_name: Candid
+  note: Candid. Authorized U-M users (+ guests in U-M Libraries)
   link: https://app.candid.org/ipl
   status: Available
   campuses:
@@ -9260,8 +9237,8 @@
   - MIFLIC
 '99187252553106381':
 - collection_name: 群書類従(Gunsho Ruiju)
-  interface_name: NetAdvance
-  note: NetAdvance.
+  interface_name: JapanKnowledge Inc.
+  note: JapanKnowledge Inc.
   link: http://japanknowledge.com/library/
   status: Available
   campuses:
@@ -9522,8 +9499,8 @@
   - MIFLIC
 '99187252555606381':
 - collection_name: 続々群書類従(Gunsho Ruiju 3)
-  interface_name: NetAdvance
-  note: NetAdvance.
+  interface_name: JapanKnowledge Inc.
+  note: JapanKnowledge Inc.
   link: http://japanknowledge.com/library/
   status: Available
   campuses:
@@ -9534,8 +9511,8 @@
   - MIFLIC
 '99187252555706381':
 - collection_name: 続群書類従(Gunsho Ruiju 2)
-  interface_name: NetAdvance
-  note: NetAdvance.
+  interface_name: JapanKnowledge Inc.
+  note: JapanKnowledge Inc.
   link: http://japanknowledge.com/library/
   status: Available
   campuses:
@@ -11931,8 +11908,8 @@
   - MIFLIC
 '99187252707806381':
 - collection_name: 太陽2（明34-39）(Taiyo 2)
-  interface_name: NetAdvance
-  note: NetAdvance.
+  interface_name: JapanKnowledge Inc.
+  note: JapanKnowledge Inc.
   link: http://japanknowledge.com/library/
   status: Available
   campuses:
@@ -11955,8 +11932,8 @@
   - MIFLIC
 '99187252708006381':
 - collection_name: 文芸倶楽部3（明40-大1）(Bungei Club 3)
-  interface_name: NetAdvance
-  note: NetAdvance.
+  interface_name: JapanKnowledge Inc.
+  note: JapanKnowledge Inc.
   link: http://japanknowledge.com/library/
   status: Available
   campuses:
@@ -11967,8 +11944,8 @@
   - MIFLIC
 '99187252708106381':
 - collection_name: 太陽3（明40-大1）(Taiyo 3)
-  interface_name: NetAdvance
-  note: NetAdvance.
+  interface_name: JapanKnowledge Inc.
+  note: JapanKnowledge Inc.
   link: http://japanknowledge.com/library/
   status: Available
   campuses:
@@ -12027,8 +12004,8 @@
   - MIFLIC
 '99187252708606381':
 - collection_name: 文芸倶楽部2（明34-明39）(Bungei Club 2)
-  interface_name: NetAdvance
-  note: NetAdvance.
+  interface_name: JapanKnowledge Inc.
+  note: JapanKnowledge Inc.
   link: http://japanknowledge.com/library/
   status: Available
   campuses:
@@ -12051,8 +12028,8 @@
   - MIFLIC
 '99187252708806381':
 - collection_name: 太陽1（明28-36）(Taiyo 1)
-  interface_name: NetAdvance
-  note: NetAdvance.
+  interface_name: JapanKnowledge Inc.
+  note: JapanKnowledge Inc.
   link: http://japanknowledge.com/library/
   status: Available
   campuses:
@@ -12063,8 +12040,8 @@
   - MIFLIC
 '99187252708906381':
 - collection_name: 文芸倶楽部1（明28-明33）(Bungei Club 1)
-  interface_name: NetAdvance
-  note: NetAdvance.
+  interface_name: JapanKnowledge Inc.
+  note: JapanKnowledge Inc.
   link: http://japanknowledge.com/library/
   status: Available
   campuses:
@@ -12075,8 +12052,8 @@
   - MIFLIC
 '99187252709006381':
 - collection_name: 校友会雑誌(Koyukai Zasshi)
-  interface_name: NetAdvance
-  note: NetAdvance.
+  interface_name: JapanKnowledge Inc.
+  note: JapanKnowledge Inc.
   link: http://japanknowledge.com/library/
   status: Available
   campuses:
@@ -13926,7 +13903,7 @@
   - MIU
   - MIFLIC
 '99187415667006381':
-- collection_name: ProQuest Technology Collection
+- collection_name: Technology Collection
   interface_name: ProQuest
   note: ProQuest. Authorized U-M users (+ guests in U-M Libraries)
   link: https://www.proquest.com/technology1
@@ -14465,7 +14442,7 @@
 - collection_name: Marquis Biographies Online
   interface_name: Marquis Who's Who
   note: Marquis Who's Who. Authorized U-M users (+ guests in U-M Libraries)
-  link: http://search.marquiswhoswho.com/executable/login.aspx
+  link: https://search.marquiswhoswho.com/executable/login.aspx
   status: Available
   campuses:
   - ann_arbor
@@ -14853,17 +14830,6 @@
   interface_name: AM (Adam Matthew)
   note: AM (Adam Matthew) Authorized U-M users (+ guests in U-M Libraries)
   link: https://www.eastindiacompany.amdigital.co.uk/
-  status: Available
-  campuses:
-  - ann_arbor
-  - flint
-  institution_codes:
-  - MIU
-  - MIFLIC
-- collection_name: 'East India Company Module II: Factory Records for South Asia and South East Asia'
-  interface_name: AM (Adam Matthew)
-  note: AM (Adam Matthew) Authorized U-M users (+ guests in U-M Libraries)
-  link: https://www.eastindiacompany.amdigital.co.uk/4
   status: Available
   campuses:
   - ann_arbor
@@ -18633,8 +18599,8 @@
   - MIFLIC
 '99187845799206381':
 - collection_name: Big Ten Open Books Gender & Sexuality Studies Collection
-  interface_name: University of Michigan
-  note: University of Michigan. Authorized U-M users (+ guests in U-M Libraries)
+  interface_name: Fulcrum
+  note: Fulcrum. Authorized U-M users (+ guests in U-M Libraries)
   link: https://www-fulcrum-org.proxy.lib.umich.edu/michigan?locale=en
   status: Available
   campuses:
@@ -19500,16 +19466,6 @@
   institution_codes:
   - MIU
   - MIFLIC
-'99187933302206381':
-- collection_name: Archiv für Diplomatik, Schriftgeschichte, Siegel- und Wappenkunde
-  interface_name: ''
-  note: ''
-  link: https://www.vr-elibrary.de/doi/book/
-  status: Available
-  campuses:
-  - ann_arbor
-  institution_codes:
-  - MIU
 '99187452755106381':
 - collection_name: McGraw-Hill AccessPhysiotherapy
   interface_name: McGraw Hill Access
@@ -20642,8 +20598,8 @@
 - collection_name: 'Conflict in Indochina: Escalation, Reunification and Withdrawal, 1965-1979'
   interface_name: AM (Adam Matthew)
   note: AM (Adam Matthew) Authorized U-M users (+ guests in U-M Libraries)
-  link: ''
-  status: Not Available
+  link: https://www.conflictinindochina.amdigital.co.uk/
+  status: Available
   campuses:
   - ann_arbor
   - flint
@@ -22774,8 +22730,8 @@
   - MIFLIC
 '99188403875006381':
 - collection_name: 'BAR: British Archaeological Reports International Series 2023'
-  interface_name: University of Michigan
-  note: University of Michigan. Authorized U-M users (+ guests in U-M Libraries)
+  interface_name: Fulcrum
+  note: Fulcrum. Authorized U-M users (+ guests in U-M Libraries)
   link: https://www.fulcrum.org/barpublishing
   status: Available
   campuses:
@@ -24078,8 +24034,8 @@
   - MIFLIC
 '99188890065806381':
 - collection_name: 'BAR: British Archaeological Reports International Series 2025'
-  interface_name: University of Michigan
-  note: University of Michigan. Authorized U-M users (+ guests in U-M Libraries)
+  interface_name: Fulcrum
+  note: Fulcrum. Authorized U-M users (+ guests in U-M Libraries)
   link: https://www.fulcrum.org/barpublishing
   status: Available
   campuses:
@@ -24090,8 +24046,8 @@
   - MIFLIC
 '99188891169006381':
 - collection_name: UMPEBC University of Michigan Press eBooks 2025
-  interface_name: University of Michigan
-  note: University of Michigan. Authorized U-M users (+ guests in U-M Libraries)
+  interface_name: Fulcrum
+  note: Fulcrum. Authorized U-M users (+ guests in U-M Libraries)
   link: https://www.fulcrum.org/michigan
   status: Available
   campuses:
@@ -26262,16 +26218,6 @@
   institution_codes:
   - MIU
   - MIFLIC
-'99189002941906381':
-- collection_name: Dynamic Health
-  interface_name: EBSCOhost
-  note: EBSCOhost. Authorized U-M users (+ guests in U-M Libraries)
-  link: https://search.ebscohost.com/login.aspx?authtype=ip,uid&groupid=main&custid=s1221850&profile=dhe
-  status: Available
-  campuses:
-  - ann_arbor
-  institution_codes:
-  - MIU
 '99189004436506381':
 - collection_name: Documenting White Supremacy and its Opponents in the 1920s
   interface_name: JSTOR
@@ -28503,6 +28449,18 @@
   institution_codes:
   - MIU
   - MIFLIC
+'99189134946406381':
+- collection_name: Intelex Past Masters All Titles
+  interface_name: Intelex_Past_Masters
+  note: Intelex_Past_Masters. Authorized U-M users (+ guests in U-M Libraries)
+  link: https://library.nlx.com/xtf/search?browse-collections=true
+  status: Available
+  campuses:
+  - ann_arbor
+  - flint
+  institution_codes:
+  - MIU
+  - MIFLIC
 '99189134956806381':
 - collection_name: 'East India Company: Module 8, India Office Records, F: the Board of Commissioners: reform and religion'
   interface_name: AM (Adam Matthew)
@@ -29393,8 +29351,8 @@
   - MIFLIC
 '99189181920506381':
 - collection_name: 'BAR: British Archaeological Reports British Series 2025'
-  interface_name: University of Michigan
-  note: University of Michigan. Authorized U-M users (+ guests in U-M Libraries)
+  interface_name: Fulcrum
+  note: Fulcrum. Authorized U-M users (+ guests in U-M Libraries)
   link: https://www.fulcrum.org/barpublishing/
   status: Available
   campuses:
@@ -30614,6 +30572,42 @@
   interface_name: ISEAS - Yusof Ishak Institute
   note: ISEAS - Yusof Ishak Institute. Open access for all users.
   link: https://www.iseas.edu.sg/
+  status: Available
+  campuses:
+  - ann_arbor
+  - flint
+  institution_codes:
+  - MIU
+  - MIFLIC
+'990133902150106381':
+- collection_name: Fisheries Division Library
+  interface_name: University of Michigan Library Digital Collections
+  note: University of Michigan Library Digital Collections. Open access for all users.
+  link: https://quod.lib.umich.edu/f/fishery/
+  status: Available
+  campuses:
+  - ann_arbor
+  - flint
+  institution_codes:
+  - MIU
+  - MIFLIC
+'99189245153106381':
+- collection_name: Institute of Development Studies (IDS)
+  interface_name: OpenDocs
+  note: OpenDocs. Open access for all users.
+  link: https://opendocs.ids.ac.uk/
+  status: Available
+  campuses:
+  - ann_arbor
+  - flint
+  institution_codes:
+  - MIU
+  - MIFLIC
+'99189249961506381':
+- collection_name: Studies on the Texts of the Desert of Judah
+  interface_name: Brill
+  note: Brill. Authorized U-M users (+ guests in U-M Libraries)
+  link: https://brill.com/display/serial/STDJ
   status: Available
   campuses:
   - ann_arbor

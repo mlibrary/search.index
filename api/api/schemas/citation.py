@@ -61,8 +61,7 @@ class ArticlesCSL(CSL):
     container_title: str | None
     volume: str | None
     issue: str | None
-    genre: str | None
-    doi: str | None
+    doi: str | None = Field(serialization_alias="DOI")
 
 
 class DatabasesCSL(BaseModel):

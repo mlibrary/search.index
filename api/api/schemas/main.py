@@ -116,7 +116,7 @@ class ResultRecord(BaseModel):
     id: str
     title: list[PairedTextField]
     format: list[str] = []
-    # availability: list[str] = []
+    availability: list[str] = []
     main_author: list[PairedBrowseField] = []
     # preferred_title: list[PairedSearchField] = []
     # related_title: list[PairedSearchField] = []

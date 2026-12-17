@@ -13,8 +13,6 @@
   ],
   "availability": [
     "physical",
-    "hathi_trust",
-    "hathi_trust_or_electronic_holding",
     "hathi_trust_full_text_or_electronic_holding"
   ],
   "main_author": [

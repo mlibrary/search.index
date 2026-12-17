@@ -366,10 +366,15 @@ class PrimoDoc:
         return self.get_pnx_field_values("aucorp")
 
     @property
-    def formats(self):
-        return self.get_pnx_field_values(
+    def format(self):
+        result = set()
+        all_formats = self.get_pnx_field_values(
             section="display", field="type"
         ) + self.get_pnx_field_values(section="facets", field="rsrctype")
+        for f in all_formats:
+            result.add(f.rstrip("s").replace("_", " ").title())
+
+        return list(result)
 
     def get_pnx_field_value(self, field, section="addata"):
         values = self.get_pnx_field_values(section=section, field=field)
@@ -442,6 +447,10 @@ class Record:
     @property
     def publisher(self):
         return self._plain_text(value=self.doc.publisher)
+
+    @property
+    def format(self):
+        return self.doc.format
 
     @property
     def genre(self):
@@ -726,8 +735,8 @@ class CSL(BaseCSL):
         if len(self.doc.edition):
             return self.doc.edition[0]
 
-    def _formats(self):
-        return self.doc.formats
+    def _format(self):
+        return self.doc.format
 
 
 class TaggedCitation:
@@ -832,7 +841,7 @@ class TaggedCitation:
 
     def _type(self):
         content = "GEN"
-        for f in self.doc.formats:
+        for f in self.doc.format:
             c = self.TYPE_MAPPING.get(f)
             if c:
                 content = c

@@ -197,6 +197,8 @@
         }
     ],
     "availability": [
-        "physical"
+        "physical",
+        "hathi_trust_full_text_or_electronic_holding",
+        "hathi_trust_full_text"
     ]
 }

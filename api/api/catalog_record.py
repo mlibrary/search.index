@@ -35,7 +35,8 @@ async def record_for(id: str, ht_search_only: bool = False) -> Record:
 
 
 class SolrDoc:
-    def __init__(self, data: dict):
+    def __init__(self, data: dict, ht_search_only: bool = False):
+        self.ht_search_only = ht_search_only
         self.data = data
         # can't just be processor because of multiple inheritance
         self.solr_processor = SolrDocProcessor(data)
@@ -106,7 +107,22 @@ class SolrDoc:
 
     @property
     def availability(self) -> list:
-        return self.solr_processor.get_list("availability")
+        search_only_options = [
+            "hathi_trust",
+            "hathi_trust_or_electronic_holding",
+            "physical",
+        ]
+        full_text_options = [
+            "hathi_trust_full_text",
+            "hathi_trust_full_text_or_electronic_holding",
+            "physical",
+        ]
+        all_availabilities = self.solr_processor.get_list("availability")
+        if self.ht_search_only:
+            return [
+                option for option in all_availabilities if option in search_only_options
+            ]
+        return [option for option in all_availabilities if option in full_text_options]
 
     @property
     def format(self):
@@ -633,10 +649,11 @@ class MARC:
 
 
 class BaseRecord(SolrDoc, MARC):
-    def __init__(self, data: dict):
+    def __init__(self, data: dict, ht_search_only: bool = False):
+        self.ht_search_only = ht_search_only
         self.data = data
         self.record = pymarc.parse_xml_to_array(io.StringIO(data["fullrecord"]))[0]
-        SolrDoc.__init__(self, data)
+        SolrDoc.__init__(self, data, ht_search_only)
         MARC.__init__(self, self.record)
 
     @property
@@ -1357,16 +1374,20 @@ class Record(BaseRecord):
             loans=loans,
             ht_search_only=ht_search_only,
         )
-        return Record(data=data, holdings=holdings, record=record)
+        return Record(
+            data=data, holdings=holdings, record=record, ht_search_only=ht_search_only
+        )
 
     def __init__(
         self,
         data: dict,
         holdings=None,
         record=None,
+        ht_search_only=False,
     ):
+        self.ht_search_only = ht_search_only
         self.data = data
-        BaseRecord.__init__(self, data)
+        BaseRecord.__init__(self, data, ht_search_only)
         self.record = (
             record or pymarc.parse_xml_to_array(io.StringIO(data["fullrecord"]))[0]
         )

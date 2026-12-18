@@ -209,7 +209,11 @@
                 "aleph_id": "000801970",
                 "hol": "[{\"hol_mmsid\":\"22857812530006381\",\"callnumber\":\"QL 691 .J3 S25 1983\",\"library\":\"MUSM\",\"location\":\"BIR\",\"info_link\":\"http://lib.umich.edu/locations-and-hours/museums-library\",\"display_name\":\"Research Museums Center Birds Division\",\"floor_location\":\"\",\"public_note\":null,\"items\":[{\"barcode\":\"39015052384248\",\"library\":\"MUSM\",\"location\":\"BIR\",\"info_link\":\"http://lib.umich.edu/locations-and-hours/museums-library\",\"display_name\":\"Research Museums Center Birds Division\",\"fulfillment_unit\":\"General\",\"location_type\":\"OPEN\",\"can_reserve\":false,\"permanent_library\":\"MUSM\",\"permanent_location\":\"BIR\",\"temp_location\":false,\"callnumber\":\"QL 691 .J3 S25 1983\",\"public_note\":null,\"process_type\":null,\"item_policy\":null,\"description\":null,\"inventory_number\":null,\"item_id\":\"23857812520006381\",\"material_type\":\"BOOK\",\"record_has_finding_aid\":false}],\"summary_holdings\":null,\"record_has_finding_aid\":false}]",
                 "availability": [
-                    "physical"
+                    "physical",
+                    "hathi_trust_or_electronic_holding",
+                    "hathi_trust_full_text_or_electronic_holding",
+                    "hathi_trust_full_text",
+                    "hathi_trust"
                 ],
                 "new_availability": [
                     "physical"

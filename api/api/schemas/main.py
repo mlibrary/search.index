@@ -115,8 +115,8 @@ class Record(BaseModel):
 class ResultRecord(BaseModel):
     id: str
     title: list[PairedTextField]
-    # format: list[str] = []
-    # availability: list[str] = []
+    format: list[str] = []
+    availability: list[str] = []
     main_author: list[PairedBrowseField] = []
     # preferred_title: list[PairedSearchField] = []
     # related_title: list[PairedSearchField] = []
@@ -230,7 +230,7 @@ class ArticlesRecord(BaseModel):
 
 class ArticlesResultRecord(BaseModel):
     id: str
-    # formats: list[str]
+    format: list[str]
     peer_reviewed: bool
     retraction_notice_url: str | None = None
     title: list[BareTextField] = []

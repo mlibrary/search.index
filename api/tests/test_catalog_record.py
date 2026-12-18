@@ -221,6 +221,14 @@ class TestSolrDoc:
             }
         ]
 
+    def test_availability_with_ht_search_only_true(self, solr_bib):
+        subject = SolrDoc(solr_bib, ht_search_only=True)
+        assert subject.availability == [
+            "physical",
+            "hathi_trust_or_electronic_holding",
+            "hathi_trust",
+        ]
+
 
 @pytest.fixture()
 def a_to_z_str():

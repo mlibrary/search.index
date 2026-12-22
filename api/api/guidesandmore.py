@@ -25,7 +25,7 @@ async def get_results(query_params: dict):
         "fq[]": FilterQuery(query_params).query(),
         "sort": Results.sort_map[query_params["sort"]],
     }
-    async with httpx.AsyncClient() as client:
+    async with httpx.AsyncClient(timeout=120) as client:
         response = await client.get(
             f"{S.parser_url}/guidesandmore/search", params=parser_params
         )

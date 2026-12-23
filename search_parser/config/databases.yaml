@@ -2,6 +2,7 @@ name: databases
 transformer: MLibrarySearchParser::Transformer::Solr::SometimesQuotedLocalParams
 solr_name: website
 academic_discipline_field: "og_groups_both"
+academic_discipline_sort: "sort_title"
 facets:
   - og_groups_both
   - smfield_access_type

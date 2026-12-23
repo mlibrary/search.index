@@ -2,6 +2,7 @@ name: onlinejournals
 transformer: MLibrarySearchParser::Transformer::Solr::LocalParams
 solr_name: catalog
 academic_discipline_field: "hlb3Str"
+academic_discipline_sort: "titleSort"
 facets:
   - topicStr
   - place_of_publication
@@ -38,10 +39,6 @@ search_fields:
     ps2: 2
     boost: >-
       product(
-
-
-
-
 
         if(termfreq('format', 'Journal'), 1.4, 1),
         max(

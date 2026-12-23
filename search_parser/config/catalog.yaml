@@ -46,6 +46,8 @@ search_fields:
       product(
 
 
+
+
         if(termfreq('format', 'Journal'), 1.4, 1),
         max(
           map(

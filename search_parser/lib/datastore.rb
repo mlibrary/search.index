@@ -63,6 +63,17 @@ module SearchParser
         solr_query(**query_params)
       end
 
+      def browse_academic_discipline_solr_query(params:, ad:)
+        query_params = {
+          query: params["query"] || "",
+          rows: params["rows"] || 10,
+          start: params["start"] || 0,
+          sort: "#{bb_field(ad)} asc,#{config["academic_discipline_sort"]} asc",
+          fq: filter_query(params["fq"]).push("#{config["academic_discipline_field"]}:\"#{ad}\"")
+        }
+        solr_query(**query_params)
+      end
+
       def academic_discipline_solr_query(params)
         lp = get_local_params(params["query"] || "")
 
@@ -96,7 +107,7 @@ module SearchParser
         result["qt"] = "standard" unless ["edismax", "dismax"].include?(result["qt"]) # code from spectrum so I don't forget. Don't know if we need this.
         result["qq"] = '"' + solr_escape(result["q"]) + '"'
         result["wt"] = "json"
-        if result["q"] = "*:*"
+        if result["q"] == "*:*"
           remove_null_search_extraneous_parameters(result)
         end
         S.logger.info("results_query", datastore: name, query: result)
@@ -121,6 +132,18 @@ module SearchParser
       def remove_null_search_extraneous_parameters(result)
         ["boost", "bq", "pf2", "pf3"].each do |f|
           result.delete(f)
+        end
+      end
+
+      def bb_field(ad)
+        normalized_ad = ad.downcase.gsub(/\s+/, "_")
+        case name
+        when "onlinejournals"
+          "#{normalized_ad}_bb"
+        when "databases"
+          "isfield-order-#{normalized_ad}"
+        else
+          ""
         end
       end
 

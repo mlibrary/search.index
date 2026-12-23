@@ -80,20 +80,8 @@ class SearchParser::Application < Sinatra::Base
       headers "metrics.route" => "onlinejournals/browse_academic_discipline"
 
       content_type :json
-      query_params = {
-        query: "",
-        rows: params["rows"] || 10,
-        start: params["start"] || 0,
-        fq: []
-      }
-      query_params[:fq].push("location:ELEC")
-      query_params[:fq].push("format:Serial")
-      query_params[:fq].push("hlb3Str:\"#{academic_discipline}\"")
-      bb_field = "#{academic_discipline.downcase.gsub(/\s+/, "_")}_bb"
-
-      query_params[:sort] = "#{bb_field} asc,titleSort asc"
       datastore = SearchParser.get_datastore(:onlinejournals)
-      solr_params = datastore.solr_query(**query_params)
+      solr_params = datastore.browse_academic_discipline_solr_query(params: params, ad: academic_discipline)
       response = datastore.search(solr_params)
 
       response.body.to_json
@@ -154,19 +142,10 @@ class SearchParser::Application < Sinatra::Base
       headers "metrics.route" => "databases/browse_academic_discipline"
 
       content_type :json
-      query_params = {
-        query: "",
-        rows: params["rows"] || 10,
-        start: params["start"] || 0,
-        fq: []
-      }
-      query_params[:fq].push("type:database")
-      query_params[:fq].push("og_groups_both:\"#{academic_discipline}\"")
-      bb_field = "isfield-order-#{academic_discipline.downcase.gsub(/\s+/, "_")}"
 
       query_params[:sort] = "#{bb_field} asc,sort_title asc"
       datastore = SearchParser.get_datastore(:databases)
-      solr_params = datastore.solr_query(**query_params)
+      solr_params = datastore.browse_academic_discipline_solr_query(params: params, ad: academic_discipline)
       response = datastore.search(solr_params)
 
       response.body.to_json

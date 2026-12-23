@@ -1,6 +1,9 @@
 name: catalog
 transformer: MLibrarySearchParser::Transformer::Solr::LocalParams
 solr_name: catalog
+routes:
+  - search
+  - academic_disciplines
 academic_discipline_field: "hlb3Str"
 facets:
   - authorStr
@@ -44,8 +47,6 @@ search_fields:
     ps2: 2
     boost: >-
       product(
-
-
 
 
         if(termfreq('format', 'Journal'), 1.4, 1),

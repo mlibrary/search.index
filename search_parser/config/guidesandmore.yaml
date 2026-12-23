@@ -1,6 +1,8 @@
 name: guidesandmore
 transformer: MLibrarySearchParser::Transformer::Solr::LocalParams
 solr_name: website
+routes:
+  - search
 facets:
   - ssfield_page_type
 required_filter_query:

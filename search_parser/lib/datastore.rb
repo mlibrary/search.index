@@ -13,6 +13,14 @@ module SearchParser
       config["name"]
     end
 
+    def to_s
+      name
+    end
+
+    def has_route?(route)
+      config["routes"].include?(route)
+    end
+
     def builder
       @builder ||= MLibrarySearchParser::SearchBuilder.new(config)
     end

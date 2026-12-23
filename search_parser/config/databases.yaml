@@ -1,6 +1,10 @@
 name: databases
 transformer: MLibrarySearchParser::Transformer::Solr::SometimesQuotedLocalParams
 solr_name: website
+routes:
+  - search
+  - academic_disciplines
+  - browse_academic_discipline
 academic_discipline_field: "og_groups_both"
 academic_discipline_sort: "sort_title"
 facets:

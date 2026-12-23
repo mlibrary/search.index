@@ -1,6 +1,10 @@
 name: onlinejournals
 transformer: MLibrarySearchParser::Transformer::Solr::LocalParams
 solr_name: catalog
+routes:
+  - search
+  - academic_disciplines
+  - browse_academic_discipline
 academic_discipline_field: "hlb3Str"
 academic_discipline_sort: "titleSort"
 facets:

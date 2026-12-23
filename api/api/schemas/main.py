@@ -346,7 +346,7 @@ class Filter(BaseModel):
 
 class Results(BaseModel):
     records: list[ResultRecord]
-    filters: list[Filter]
+    filters: list[Filter] | None
     limit: int
     offset: int
     total: int

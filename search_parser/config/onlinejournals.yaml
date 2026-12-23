@@ -1,12 +1,20 @@
 name: onlinejournals
 transformer: MLibrarySearchParser::Transformer::Solr::LocalParams
 solr_name: catalog
+routes:
+  - search
+  - academic_disciplines
+  - browse_academic_discipline
 academic_discipline_field: "hlb3Str"
+academic_discipline_sort: "titleSort"
 facets:
   - topicStr
   - place_of_publication
   - language
   - hlb3Str
+required_filter_query:
+  - "location:ELEC"
+  - "format:Serial"
 # for MLibrarySearchParser
 search_field_default: all_fields
 search_attr_defaults:

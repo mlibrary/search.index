@@ -13,6 +13,14 @@ module SearchParser
       config["name"]
     end
 
+    def to_s
+      name
+    end
+
+    def has_route?(route)
+      config["routes"].include?(route)
+    end
+
     def builder
       @builder ||= MLibrarySearchParser::SearchBuilder.new(config)
     end
@@ -51,7 +59,45 @@ module SearchParser
         result
       end
 
-      def solr_query(query:, rows:, start:, sort:, fq:)
+      def search_solr_query(params)
+        query_params = {
+          query: params["query"] || "",
+          rows: params["rows"] || 10,
+          start: params["start"] || 0,
+          sort: params["sort"] || config["default_sort"] || "score desc",
+          include_facets: include_facets?(params["include_facets"]),
+          fq: filter_query(params["fq"])
+        }
+        solr_query(**query_params)
+      end
+
+      def browse_academic_discipline_solr_query(params:, ad:)
+        query_params = {
+          query: params["query"] || "",
+          rows: params["rows"] || 10,
+          start: params["start"] || 0,
+          sort: "#{bb_field(ad)} asc,#{config["academic_discipline_sort"]} asc",
+          fq: filter_query(params["fq"]).push("#{config["academic_discipline_field"]}:\"#{ad}\"")
+        }
+        solr_query(**query_params)
+      end
+
+      def academic_discipline_solr_query(params)
+        lp = get_local_params(params["query"] || "")
+
+        result = {
+          rows: 100,
+          start: 0,
+          sort: "score desc",
+          fq: filter_query(params["fq"]),
+          fl: config["academic_discipline_field"]
+        }.merge(lp.params).with_indifferent_access
+        result["wt"] = "json"
+        S.logger.info("academic_disciplines_query", datastore: name, query: result)
+        result
+      end
+
+      def solr_query(query:, rows:, start:, sort:, fq:, include_facets: true)
         # how to handle fq:
         # fq":["topicStr:(Motion\\ pictures)","institution:(UM\\ Ann\\ Arbor\\ Libraries)","+(new_availability:physical OR new_availability:hathi_trust_full_text_or_electronic_holding)"]
         # sort comes from config/sorts.yml
@@ -62,27 +108,17 @@ module SearchParser
           start: start,
           sort: sort,
           fq: fq
-        }.merge(facet_params).merge(lp.params).with_indifferent_access
+        }.merge(lp.params).with_indifferent_access
+
+        result.merge!(facet_params) if include_facets
 
         result["qt"] = "standard" unless ["edismax", "dismax"].include?(result["qt"]) # code from spectrum so I don't forget. Don't know if we need this.
         result["qq"] = '"' + solr_escape(result["q"]) + '"'
         result["wt"] = "json"
+        if result["q"] == "*:*"
+          remove_null_search_extraneous_parameters(result)
+        end
         S.logger.info("results_query", datastore: name, query: result)
-        result
-      end
-
-      def academic_discipline_solr_query(query:, fq:)
-        lp = get_local_params(query)
-
-        result = {
-          rows: 100,
-          start: 0,
-          sort: "score desc",
-          fq: fq,
-          fl: config["academic_discipline_field"]
-        }.merge(lp.params).with_indifferent_access
-        result["wt"] = "json"
-        S.logger.info("academic_disciplines_query", datastore: name, query: result)
         result
       end
 
@@ -99,6 +135,34 @@ module SearchParser
         # note that the gsub will parse the escaped backslashes, as will the ruby code sending the query to Solr
         # so the result sent to Solr is ultimately a single backslash in front of the particular character
         str.gsub(/([+\-&|!(){}\[\]\^"~*?:\\\/])/, '\\\\\1')
+      end
+
+      def remove_null_search_extraneous_parameters(result)
+        ["boost", "bq", "pf2", "pf3"].each do |f|
+          result.delete(f)
+        end
+      end
+
+      def bb_field(ad)
+        normalized_ad = ad.downcase.gsub(/\s+/, "_")
+        case name
+        when "onlinejournals"
+          "#{normalized_ad}_bb"
+        when "databases"
+          "isfield-order-#{normalized_ad}"
+        else
+          ""
+        end
+      end
+
+      def include_facets?(include_facets)
+        include_facets != "false"
+      end
+
+      def filter_query(params_fq)
+        result = params_fq || @config["default_filter_query"] || []
+        result += @config["required_filter_query"] || []
+        result
       end
     end
 

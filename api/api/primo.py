@@ -95,7 +95,7 @@ async def get_results(query_params: dict):
 
     print(ArticlesFilterQuery(query_params).query_params())
 
-    async with httpx.AsyncClient() as client:
+    async with httpx.AsyncClient(timeout=120) as client:
         response = await client.get(
             f"{S.parser_url}/articles/search", params=parser_params
         )

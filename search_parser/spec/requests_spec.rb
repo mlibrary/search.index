@@ -70,6 +70,25 @@ RSpec.describe "requests" do
       end
     end
 
+    it "does not include facets if include_facets is false" do
+      params[:include_facets] = false
+      solr_stub = gen_solr_stub("f.authorStr.facet.limit", "50")
+      stub_request(:get, /#{S.solr_url}\/solr\/biblio\/select.*/)
+      get "/catalog/search", params
+      expect(solr_stub).not_to have_been_requested
+    end
+
+    it "does not include extraneous parameters when the query is empty" do
+      params[:query] = "*"
+      gen_solr_stub("f.authorStr.facet.limit", "50")
+      solr_stub = gen_solr_stub("f.authorStr.facet.limit", "50")
+      # boost is something we don't need if we are doing a wildcard search
+      boost_stub = stub_request(:get, /#{S.solr_url}\/solr\/biblio\/select.*[?&]boost(?=&|\z)/)
+      get "/catalog/search", params
+      expect(solr_stub).to have_been_requested
+      expect(boost_stub).not_to have_been_requested
+    end
+
     context "filter query" do
       it "passes the filter query from fq param" do
         params["fq"] = ["first", "second"]
@@ -161,6 +180,20 @@ RSpec.describe "requests" do
       expect_has_param("fq", "format:Serial")
     end
   end
+
+  context "get /onlinejournals/browse_academic_discipline/:academic_discipline" do
+    it "has expected sort value" do
+      solr_stub = gen_solr_stub("sort", "art_and_design_bb asc,titleSort asc")
+      get "/onlinejournals/browse_academic_discipline/Art%20and%20Design"
+      expect(solr_stub).to have_been_requested
+    end
+    it "has expected academic discipline filter query" do
+      # %22 is "
+      solr_stub = gen_solr_stub("fq", "hlb3Str:%22Art%20and%20Design%22")
+      get "/onlinejournals/browse_academic_discipline/Art%20and%20Design"
+      expect(solr_stub).to have_been_requested
+    end
+  end
   context "get /databases/search" do
     def expect_has_param(key, value)
       solr_stub = gen_solr_stub(key, value, S.website_solr_url, S.website_solr_core)
@@ -169,6 +202,19 @@ RSpec.describe "requests" do
     end
     it "has type:database in filter query" do
       expect_has_param("fq", "type:database")
+    end
+  end
+  context "get /databases/browse_academic_discipline/:academic_discipline" do
+    it "has expected sort value" do
+      solr_stub = gen_solr_stub("sort", "isfield-order-art_and_design asc,sort_title asc", S.website_solr_url, S.website_solr_core)
+      get "/databases/browse_academic_discipline/Art%20and%20Design"
+      expect(solr_stub).to have_been_requested
+    end
+    it "has expected academic discipline filter query" do
+      # %22 is "
+      solr_stub = gen_solr_stub("fq", "og_groups_both:%22Art%20and%20Design%22", S.website_solr_url, S.website_solr_core)
+      get "/databases/browse_academic_discipline/Art%20and%20Design"
+      expect(solr_stub).to have_been_requested
     end
   end
 end

@@ -52,6 +52,7 @@ async def get_search_results(
     offset: int = 0,
     limit: int = 10,
     filters: Annotated[list[str] | None, Query()] = None,
+    include_filters: bool = True,
     sort: schemas.Sort = schemas.Sort.relevance,
 ) -> schemas.OnlinejournalsResults:
     """
@@ -63,6 +64,7 @@ async def get_search_results(
             "offset": offset,
             "limit": limit,
             "filters": filters or [],
+            "include_filters": include_filters,
             "sort": sort,
         }
     )

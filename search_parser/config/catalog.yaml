@@ -1,6 +1,9 @@
 name: catalog
 transformer: MLibrarySearchParser::Transformer::Solr::LocalParams
 solr_name: catalog
+routes:
+  - search
+  - academic_disciplines
 academic_discipline_field: "hlb3Str"
 facets:
   - authorStr
@@ -16,6 +19,9 @@ facets:
   - publishDateRange
   - search_only
   - topicStr
+default_filter_query:
+  - "institution:(UM\\ Ann\\ Arbor\\ Libraries)"
+  - "+(availability:physical OR availability:hathi_trust_full_text_or_electronic_holding)"
 # for MLibrarySearchParser
 search_field_default: all_fields
 search_attr_defaults:
@@ -41,6 +47,7 @@ search_fields:
     ps2: 2
     boost: >-
       product(
+
 
         if(termfreq('format', 'Journal'), 1.4, 1),
         max(

@@ -34,15 +34,8 @@ class SearchParser::Application < Sinatra::Base
     get "/search" do
       headers "metrics.route" => "catalog/search"
       content_type :json
-      query_params = {
-        query: params["query"] || "",
-        rows: params["rows"] || 10,
-        start: params["start"] || 0,
-        sort: params["sort"] || "score desc",
-        fq: params["fq"] || ["institution:(UM\\ Ann\\ Arbor\\ Libraries)", "+(availability:physical OR availability:hathi_trust_full_text_or_electronic_holding)"]
-      }
-      #      response = nil
-      solr_params = SearchParser.get_datastore(:catalog).solr_query(**query_params)
+      datastore = SearchParser.get_datastore(:catalog)
+      solr_params = datastore.solr_query(**datastore.solr_query_params(params))
 
       #      Yabeda.catalog_solr_query_duration.measure do
       response = SearchParser.get_datastore(:catalog).search(solr_params)

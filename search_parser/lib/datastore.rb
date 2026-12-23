@@ -51,7 +51,7 @@ module SearchParser
         result
       end
 
-      def solr_query(query:, rows:, start:, sort:, fq:)
+      def solr_query(query:, rows:, start:, sort:, fq:, include_facets: true)
         # how to handle fq:
         # fq":["topicStr:(Motion\\ pictures)","institution:(UM\\ Ann\\ Arbor\\ Libraries)","+(new_availability:physical OR new_availability:hathi_trust_full_text_or_electronic_holding)"]
         # sort comes from config/sorts.yml
@@ -62,11 +62,16 @@ module SearchParser
           start: start,
           sort: sort,
           fq: fq
-        }.merge(facet_params).merge(lp.params).with_indifferent_access
+        }.merge(lp.params).with_indifferent_access
+
+        result.merge!(facet_params) if include_facets
 
         result["qt"] = "standard" unless ["edismax", "dismax"].include?(result["qt"]) # code from spectrum so I don't forget. Don't know if we need this.
         result["qq"] = '"' + solr_escape(result["q"]) + '"'
         result["wt"] = "json"
+        if result["q"] = "*:*"
+          remove_null_search_extraneous_parameters(result)
+        end
         S.logger.info("results_query", datastore: name, query: result)
         result
       end
@@ -86,6 +91,17 @@ module SearchParser
         result
       end
 
+      def solr_query_params(params)
+        {
+          query: params["query"] || "",
+          rows: params["rows"] || 10,
+          start: params["start"] || 0,
+          sort: params["sort"] || @config["default_sort"],
+          include_facets: include_facets?(params["include_facets"]),
+          fq: params["fq"] || @config["default_filter_query"]
+        }
+      end
+
       private
 
       # copied from: https://github.com/rsolr/rsolr/blob/a60ec42b58f3b068f23537e49d0b6510bb12ee17/lib/rsolr.rb#L25
@@ -99,6 +115,16 @@ module SearchParser
         # note that the gsub will parse the escaped backslashes, as will the ruby code sending the query to Solr
         # so the result sent to Solr is ultimately a single backslash in front of the particular character
         str.gsub(/([+\-&|!(){}\[\]\^"~*?:\\\/])/, '\\\\\1')
+      end
+
+      def remove_null_search_extraneous_parameters(result)
+        ["boost", "bq", "pf2", "pf3"].each do |f|
+          result.delete(f)
+        end
+      end
+
+      def include_facets?(include_facets)
+        include_facets != "false"
       end
     end
 

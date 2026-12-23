@@ -16,6 +16,10 @@ facets:
   - publishDateRange
   - search_only
   - topicStr
+default_sort: "score desc"
+default_filter_query:
+  - "institution:(UM\\ Ann\\ Arbor\\ Libraries)"
+  - "+(availability:physical OR availability:hathi_trust_full_text_or_electronic_holding)"
 # for MLibrarySearchParser
 search_field_default: all_fields
 search_attr_defaults:

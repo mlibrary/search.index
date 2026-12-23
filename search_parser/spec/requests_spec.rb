@@ -70,6 +70,25 @@ RSpec.describe "requests" do
       end
     end
 
+    it "does not include facets if include_facets is false" do
+      params[:include_facets] = false
+      solr_stub = gen_solr_stub("f.authorStr.facet.limit", "50")
+      stub_request(:get, /#{S.solr_url}\/solr\/biblio\/select.*/)
+      get "/catalog/search", params
+      expect(solr_stub).not_to have_been_requested
+    end
+
+    it "does not include extraneous parameters when the query is empty" do
+      params[:query] = "*"
+      gen_solr_stub("f.authorStr.facet.limit", "50")
+      solr_stub = gen_solr_stub("f.authorStr.facet.limit", "50")
+      # boost is something we don't need if we are doing a wildcard search
+      boost_stub = stub_request(:get, /#{S.solr_url}\/solr\/biblio\/select.*[?&]boost(?=&|\z)/)
+      get "/catalog/search", params
+      expect(solr_stub).to have_been_requested
+      expect(boost_stub).not_to have_been_requested
+    end
+
     context "filter query" do
       it "passes the filter query from fq param" do
         params["fq"] = ["first", "second"]

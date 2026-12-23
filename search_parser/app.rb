@@ -35,7 +35,8 @@ class SearchParser::Application < Sinatra::Base
       headers "metrics.route" => "catalog/search"
       content_type :json
       datastore = SearchParser.get_datastore(:catalog)
-      solr_params = datastore.solr_query(**datastore.solr_query_params(params))
+      solr_params = datastore.search_solr_query(params)
+      # solr_params = datastore.solr_query(**datastore.solr_query_params(params))
 
       #      Yabeda.catalog_solr_query_duration.measure do
       response = SearchParser.get_datastore(:catalog).search(solr_params)
@@ -46,13 +47,9 @@ class SearchParser::Application < Sinatra::Base
     get "/academic_disciplines" do
       headers "metrics.route" => "catalog/academic_disciplines"
       content_type :json
-      query_params = {
-        query: params["query"] || "",
-        fq: params["fq"] || ["institution:(UM\\ Ann\\ Arbor\\ Libraries)", "+(availability:physical OR availability:hathi_trust_full_text_or_electronic_holding)"]
-      }
-      solr_params = SearchParser.get_datastore(:catalog).academic_discipline_solr_query(**query_params)
-
-      response = SearchParser.get_datastore(:catalog).search(solr_params)
+      datastore = SearchParser.get_datastore(:catalog)
+      solr_params = datastore.academic_discipline_solr_query(params)
+      response = datastore.search(solr_params)
 
       response.body.to_json
     end
@@ -63,26 +60,17 @@ class SearchParser::Application < Sinatra::Base
       content_type :json
 
       datastore = SearchParser.get_datastore(:onlinejournals)
-      solr_params = datastore.solr_query(**datastore.solr_query_params(params))
-      # solr_params = datastore.solr_query(**query_params)
-      #      Yabeda.catalog_solr_query_duration.measure do
+      solr_params = datastore.search_solr_query(params)
       response = datastore.search(solr_params)
-      #      end
       response.body.to_json
     end
 
     get "/academic_disciplines" do
       headers "metrics.route" => "onlinejournals/academic_disciplines"
       content_type :json
-      query_params = {
-        query: params["query"] || "",
-        fq: params["fq"] || []
-      }
-      query_params[:fq].push("location:ELEC")
-      query_params[:fq].push("format:Serial")
 
       datastore = SearchParser.get_datastore(:onlinejournals)
-      solr_params = datastore.academic_discipline_solr_query(**query_params)
+      solr_params = datastore.academic_discipline_solr_query(params)
       response = datastore.search(solr_params)
 
       response.body.to_json
@@ -144,7 +132,7 @@ class SearchParser::Application < Sinatra::Base
       headers "metrics.route" => "databases/search"
       content_type :json
       datastore = SearchParser.get_datastore(:databases)
-      solr_params = datastore.solr_query(**datastore.solr_query_params(params))
+      solr_params = datastore.search_solr_query(params)
       #      Yabeda.catalog_solr_query_duration.measure do
       #
       response = datastore.search(solr_params)
@@ -155,13 +143,8 @@ class SearchParser::Application < Sinatra::Base
     get "/academic_disciplines" do
       headers "metrics.route" => "databases/academic_disciplines"
       content_type :json
-      query_params = {
-        query: params["query"] || "",
-        fq: params["fq"] || []
-      }
-      query_params[:fq].push("type:database")
       datastore = SearchParser.get_datastore(:databases)
-      solr_params = datastore.academic_discipline_solr_query(**query_params)
+      solr_params = datastore.academic_discipline_solr_query(params)
 
       response = datastore.search(solr_params)
 
@@ -195,7 +178,7 @@ class SearchParser::Application < Sinatra::Base
       content_type :json
 
       datastore = SearchParser.get_datastore(:guidesandmore)
-      solr_params = datastore.solr_query(**datastore.solr_query_params(params))
+      solr_params = datastore.search_solr_query(params)
       response = datastore.search(solr_params)
       response.body.to_json
     end

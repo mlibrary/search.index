@@ -51,6 +51,33 @@ module SearchParser
         result
       end
 
+      def search_solr_query(params)
+        query_params = {
+          query: params["query"] || "",
+          rows: params["rows"] || 10,
+          start: params["start"] || 0,
+          sort: params["sort"] || config["default_sort"] || "score desc",
+          include_facets: include_facets?(params["include_facets"]),
+          fq: filter_query(params["fq"])
+        }
+        solr_query(**query_params)
+      end
+
+      def academic_discipline_solr_query(params)
+        lp = get_local_params(params["query"] || "")
+
+        result = {
+          rows: 100,
+          start: 0,
+          sort: "score desc",
+          fq: filter_query(params["fq"]),
+          fl: config["academic_discipline_field"]
+        }.merge(lp.params).with_indifferent_access
+        result["wt"] = "json"
+        S.logger.info("academic_disciplines_query", datastore: name, query: result)
+        result
+      end
+
       def solr_query(query:, rows:, start:, sort:, fq:, include_facets: true)
         # how to handle fq:
         # fq":["topicStr:(Motion\\ pictures)","institution:(UM\\ Ann\\ Arbor\\ Libraries)","+(new_availability:physical OR new_availability:hathi_trust_full_text_or_electronic_holding)"]
@@ -74,32 +101,6 @@ module SearchParser
         end
         S.logger.info("results_query", datastore: name, query: result)
         result
-      end
-
-      def academic_discipline_solr_query(query:, fq:)
-        lp = get_local_params(query)
-
-        result = {
-          rows: 100,
-          start: 0,
-          sort: "score desc",
-          fq: fq,
-          fl: config["academic_discipline_field"]
-        }.merge(lp.params).with_indifferent_access
-        result["wt"] = "json"
-        S.logger.info("academic_disciplines_query", datastore: name, query: result)
-        result
-      end
-
-      def solr_query_params(params)
-        {
-          query: params["query"] || "",
-          rows: params["rows"] || 10,
-          start: params["start"] || 0,
-          sort: params["sort"] || @config["default_sort"] || "score desc",
-          include_facets: include_facets?(params["include_facets"]),
-          fq: filter_query(params["fq"])
-        }
       end
 
       private

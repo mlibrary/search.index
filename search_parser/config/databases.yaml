@@ -6,6 +6,8 @@ facets:
   - og_groups_both
   - smfield_access_type
   - category
+required_filter_query:
+  - "type:database"
 # for MLibrarySearchParser
 search_field_default: all_fields
 search_attr_defaults:

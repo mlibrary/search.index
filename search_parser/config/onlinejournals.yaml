@@ -7,6 +7,9 @@ facets:
   - place_of_publication
   - language
   - hlb3Str
+required_filter_query:
+  - "location:ELEC"
+  - "format:Serial"
 # for MLibrarySearchParser
 search_field_default: all_fields
 search_attr_defaults:
@@ -35,6 +38,10 @@ search_fields:
     ps2: 2
     boost: >-
       product(
+
+
+
+
 
         if(termfreq('format', 'Journal'), 1.4, 1),
         max(

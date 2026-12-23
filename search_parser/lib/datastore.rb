@@ -96,9 +96,9 @@ module SearchParser
           query: params["query"] || "",
           rows: params["rows"] || 10,
           start: params["start"] || 0,
-          sort: params["sort"] || @config["default_sort"],
+          sort: params["sort"] || @config["default_sort"] || "score desc",
           include_facets: include_facets?(params["include_facets"]),
-          fq: params["fq"] || @config["default_filter_query"]
+          fq: filter_query(params["fq"])
         }
       end
 
@@ -125,6 +125,12 @@ module SearchParser
 
       def include_facets?(include_facets)
         include_facets != "false"
+      end
+
+      def filter_query(params_fq)
+        result = params_fq || @config["default_filter_query"] || []
+        result += @config["required_filter_query"] || []
+        result
       end
     end
 

@@ -16,7 +16,6 @@ facets:
   - publishDateRange
   - search_only
   - topicStr
-default_sort: "score desc"
 default_filter_query:
   - "institution:(UM\\ Ann\\ Arbor\\ Libraries)"
   - "+(availability:physical OR availability:hathi_trust_full_text_or_electronic_holding)"
@@ -45,6 +44,7 @@ search_fields:
     ps2: 2
     boost: >-
       product(
+
 
         if(termfreq('format', 'Journal'), 1.4, 1),
         max(

@@ -3,6 +3,9 @@ transformer: MLibrarySearchParser::Transformer::Solr::LocalParams
 solr_name: website
 facets:
   - ssfield_page_type
+required_filter_query:
+  - "+source:(drupal OR libguides-page OR libguides-guide OR drupal-blog-post)"
+  - "+status:true"
 # for MLibrarySearchParser
 search_field_default: all_fields
 solr_params:

@@ -46,6 +46,7 @@ async def get_search_results(
     offset: int = 0,
     limit: int = 10,
     filters: Annotated[list[str] | None, Query()] = None,
+    include_filters: bool = True,
     ht_search_only: bool = False,
     sort: schemas.Sort = schemas.Sort.relevance,
 ) -> schemas.Results:
@@ -58,6 +59,7 @@ async def get_search_results(
             "offset": offset,
             "limit": limit,
             "filters": filters or [],
+            "include_filters": include_filters,
             "ht_search_only": ht_search_only,
             "sort": sort,
         }

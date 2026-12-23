@@ -12,6 +12,7 @@ async def get_onlinejournals_results(query_params: dict):
         "rows": query_params["limit"],
         "fq[]": FilterQuery(query_params).query(),
         "sort": BaseResults.sort_map[query_params["sort"]],
+        "include_facets": query_params["include_filters"],
     }
     async with httpx.AsyncClient(timeout=120) as client:
         response = await client.get(
@@ -70,6 +71,8 @@ class Results(BaseResults):
 
     @property
     def filters(self):
+        if self.query_params.get("include_filters", True) is False:
+            return None
         facet_fields = self.data["facet_counts"]["facet_fields"]
 
         result = []

@@ -18777,18 +18777,6 @@
   institution_codes:
   - MIU
   - MIFLIC
-'99187857539706381':
-- collection_name: Sephardic Editions, 1550-1820 Online
-  interface_name: Brill
-  note: Brill. Authorized U-M users (+ guests in U-M Libraries)
-  link: https://www.degruyterbrill.com/database/SEEO/start
-  status: Available
-  campuses:
-  - ann_arbor
-  - flint
-  institution_codes:
-  - MIU
-  - MIFLIC
 '99187868465306381':
 - collection_name: Muslims in Russia
   interface_name: Brill
@@ -19431,7 +19419,7 @@
   - MIU
   - MIFLIC
 '99187927104006381':
-- collection_name: LLMC-Digital
+- collection_name: LLMC
   interface_name: LLMC Digital
   note: LLMC Digital. Authorized U-M users (+ guests in U-M Libraries)
   link: https://discover.llmc.com/
@@ -20584,17 +20572,6 @@
   - MIU
   - MIFLIC
 '99188025948306381':
-- collection_name: 'Conflict in Indochina: Escalation, Reunification and Withdrawal, 1965-1979'
-  interface_name: AM (Adam Matthew)
-  note: AM (Adam Matthew) Authorized U-M users (+ guests in U-M Libraries)
-  link: https://www.amdigital.co.uk/collection/conflict-in-indochina-foreign-office-files-for-vietnam-laos-and-cambodia
-  status: Available
-  campuses:
-  - ann_arbor
-  - flint
-  institution_codes:
-  - MIU
-  - MIFLIC
 - collection_name: 'Conflict in Indochina: Escalation, Reunification and Withdrawal, 1965-1979'
   interface_name: AM (Adam Matthew)
   note: AM (Adam Matthew) Authorized U-M users (+ guests in U-M Libraries)
@@ -26755,11 +26732,11 @@
   - MIU
   - MIFLIC
 '99189043820006381':
-- collection_name: Bentley Historical Library Online
-  interface_name: ''
-  note: Open access for all users.
-  link: ''
-  status: Not Available
+- collection_name: University of Michigan Bentley Historical Library
+  interface_name: Archive-It
+  note: Archive-It. Open access for all users.
+  link: https://archive-it.org/organizations/934
+  status: Available
   campuses:
   - ann_arbor
   - flint
@@ -28853,71 +28830,11 @@
   institution_codes:
   - MIU
   - MIFLIC
-'99189153614506381':
-- collection_name: Soviet Cinema Online. Archival Documents from RGALI, 1923-1935
-  interface_name: ''
-  note: Authorized U-M users (+ guests in U-M Libraries)
-  link: https://www.degruyterbrill.com/database/SCAO/start
-  status: Available
-  campuses:
-  - ann_arbor
-  - flint
-  institution_codes:
-  - MIU
-  - MIFLIC
-'99189153614706381':
-- collection_name: Russian Anarchist Periodicals of the Early 20th Century Online
-  interface_name: ''
-  note: Authorized U-M users (+ guests in U-M Libraries)
-  link: https://www.degruyterbrill.com/database/rapo/start
-  status: Available
-  campuses:
-  - ann_arbor
-  - flint
-  institution_codes:
-  - MIU
-  - MIFLIC
-'99189153614806381':
-- collection_name: Richard Wagner Online
-  interface_name: ''
-  note: Authorized U-M users (+ guests in U-M Libraries)
-  link: https://www.degruyterbrill.com/database/wago/start
-  status: Available
-  campuses:
-  - ann_arbor
-  - flint
-  institution_codes:
-  - MIU
-  - MIFLIC
 '99189153614906381':
 - collection_name: Reformation in Heidelberg Online, The
   interface_name: ''
   note: Authorized U-M users (+ guests in U-M Libraries)
   link: https://www.degruyterbrill.com/database/RIHO/start
-  status: Available
-  campuses:
-  - ann_arbor
-  - flint
-  institution_codes:
-  - MIU
-  - MIFLIC
-'99189153615406381':
-- collection_name: 'Cuban Periodicals: Cultural Magazines Published by Casa de las Américas, 1960–2009'
-  interface_name: ''
-  note: Authorized U-M users (+ guests in U-M Libraries)
-  link: https://www.degruyterbrill.com/database/casa/start
-  status: Available
-  campuses:
-  - ann_arbor
-  - flint
-  institution_codes:
-  - MIU
-  - MIFLIC
-'99189153615606381':
-- collection_name: Cine Cubano
-  interface_name: ''
-  note: Authorized U-M users (+ guests in U-M Libraries)
-  link: https://www.degruyterbrill.com/database/cine/start
   status: Available
   campuses:
   - ann_arbor
@@ -28942,30 +28859,6 @@
   interface_name: ''
   note: Authorized U-M users (+ guests in U-M Libraries)
   link: https://www.degruyterbrill.com/database/wch/start
-  status: Available
-  campuses:
-  - ann_arbor
-  - flint
-  institution_codes:
-  - MIU
-  - MIFLIC
-'99189153615906381':
-- collection_name: Seoul Press Online
-  interface_name: ''
-  note: Authorized U-M users (+ guests in U-M Libraries)
-  link: https://www.degruyterbrill.com/database/spo/start
-  status: Available
-  campuses:
-  - ann_arbor
-  - flint
-  institution_codes:
-  - MIU
-  - MIFLIC
-'99189153616006381':
-- collection_name: Colonial Period Korea Online
-  interface_name: ''
-  note: Authorized U-M users (+ guests in U-M Libraries)
-  link: https://www.degruyterbrill.com/database/cpko/start
   status: Available
   campuses:
   - ann_arbor
@@ -29014,18 +28907,6 @@
   interface_name: AM (Adam Matthew)
   note: AM (Adam Matthew) Authorized U-M users (+ guests in U-M Libraries)
   link: https://www.foreignofficeconsulatelegationchina.amdigital.co.uk
-  status: Available
-  campuses:
-  - ann_arbor
-  - flint
-  institution_codes:
-  - MIU
-  - MIFLIC
-'99189154110906381':
-- collection_name: GuideStar
-  interface_name: GuideStar
-  note: GuideStar. Some website features require a personal account. Authorized U-M users (+ guests in U-M Libraries)
-  link: https://app.candid.org/ipl
   status: Available
   campuses:
   - ann_arbor
@@ -29459,7 +29340,7 @@
 - collection_name: Russian Anarchist Periodicals of the Early 20th Century
   interface_name: Brill
   note: Brill. Authorized U-M users (+ guests in U-M Libraries)
-  link: http://primarysources.brillonline.com/browse/anarchist-periodicals
+  link: https://www.degruyterbrill.com/database/rapo/start
   status: Available
   campuses:
   - ann_arbor
@@ -29519,7 +29400,7 @@
 - collection_name: Brill Online E-Books Colonial Period Korea Online
   interface_name: Brillonline
   note: Brillonline. Authorized U-M users (+ guests in U-M Libraries)
-  link: http://primarysources.brillonline.com/browse/colonialperiod-korea
+  link: https://www.degruyterbrill.com/database/cpko/start
   status: Available
   campuses:
   - ann_arbor
@@ -29844,6 +29725,18 @@
   interface_name: Infoteka
   note: Infoteka. Authorized U-M users (+ guests in U-M Libraries)
   link: https://online.infoteka.com/browse/udb/3671
+  status: Available
+  campuses:
+  - ann_arbor
+  - flint
+  institution_codes:
+  - MIU
+  - MIFLIC
+'99189199570906381':
+- collection_name: Archives of Christian Churches and Organizations in Cuba Online
+  interface_name: Brillonline
+  note: Brillonline. Authorized U-M users (+ guests in U-M Libraries)
+  link: https://www.degruyterbrill.com/database/CCOC/start
   status: Available
   campuses:
   - ann_arbor
@@ -30644,6 +30537,102 @@
   interface_name: Brill
   note: Brill. Authorized U-M users (+ guests in U-M Libraries)
   link: https://brill.com/display/serial/STDJ
+  status: Available
+  campuses:
+  - ann_arbor
+  - flint
+  institution_codes:
+  - MIU
+  - MIFLIC
+'99189258819006381':
+- collection_name: Soviet Cinema. Film Periodicals 1918-1942:Parts 1 (Journals) and 2 (Newspapers)
+  interface_name: Brill
+  note: Brill. Authorized U-M users (+ guests in U-M Libraries)
+  link: https://www.degruyterbrill.com/database/sco/start
+  status: Available
+  campuses:
+  - ann_arbor
+  - flint
+  institution_codes:
+  - MIU
+  - MIFLIC
+'99187857539706381':
+- collection_name: Sephardic Editions, 1550-1820 Online
+  interface_name: Brill
+  note: Brill. Authorized U-M users (+ guests in U-M Libraries)
+  link: https://www.degruyterbrill.com/database/seeo/start
+  status: Available
+  campuses:
+  - ann_arbor
+  - flint
+  institution_codes:
+  - MIU
+  - MIFLIC
+'99189258824606381':
+- collection_name: Brill Online E-Books Russian Theater In The Early 20Th Century
+  interface_name: Brillonline
+  note: Brillonline. Authorized U-M users (+ guests in U-M Libraries)
+  link: https://www.degruyterbrill.com/database/rtto/start
+  status: Available
+  campuses:
+  - ann_arbor
+  - flint
+  institution_codes:
+  - MIU
+  - MIFLIC
+'99189258814206381':
+- collection_name: Hongkong News Online, The
+  interface_name: Brillonline
+  note: Brillonline. Authorized U-M users (+ guests in U-M Libraries)
+  link: https://www.degruyterbrill.com/database/hkno/start
+  status: Available
+  campuses:
+  - ann_arbor
+  - flint
+  institution_codes:
+  - MIU
+  - MIFLIC
+'99189269263906381':
+- collection_name: De Gruyter KLUGE Database
+  interface_name: Walter De Gruyter Publishing
+  note: Walter De Gruyter Publishing. Authorized U-M users (+ guests in U-M Libraries)
+  link: https://www.degruyterbrill.com/database/kluge/html
+  status: Available
+  campuses:
+  - ann_arbor
+  - flint
+  institution_codes:
+  - MIU
+  - MIFLIC
+'99189269264006381':
+- collection_name: 'Cuban Culture and Cultural Relations, 1959-, Part 5: Politics and History'
+  interface_name: Brillonline
+  note: Brillonline. Authorized U-M users (+ guests in U-M Libraries)
+  link: https://www.degruyterbrill.com/database/polh/start
+  status: Available
+  campuses:
+  - ann_arbor
+  - flint
+  institution_codes:
+  - MIU
+  - MIFLIC
+'99189269264106381':
+- collection_name: Contemporary Japan Online
+  interface_name: Brill
+  note: Brill. Authorized U-M users (+ guests in U-M Libraries)
+  link: https://www.degruyterbrill.com/database/cjo/start
+  status: Available
+  campuses:
+  - ann_arbor
+  - flint
+  institution_codes:
+  - MIU
+  - MIFLIC
+'99189269264206381':
+- collection_name: Compilation of Chinese Medicine Periodicals Online, 1897-1952
+  interface_name: Brill
+  note: Brill. Authorized U-M users (+ guests in U-M Libraries)
+  link: https://www.degruyterbrill.com/database/CMPO/start
   status: Available
   campuses:
   - ann_arbor
